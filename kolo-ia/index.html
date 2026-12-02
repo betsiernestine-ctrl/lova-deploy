@@ -23,9 +23,25 @@
   @media (min-width: 1024px) { .masonry { column-count: 3; } }
   .social-btn { transition: all 0.3s ease; }
   .social-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+  
   /* Menu Mobile */
-  #mobile-menu { display: none; }
-  #mobile-menu.open { display: block; }
+  #mobile-menu { 
+    display: none; 
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: white;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    z-index: 40;
+  }
+  .dark #mobile-menu { background: #111; }
+  #mobile-menu.open { display: flex; }
+  #mobile-menu a { font-size: 1.5rem; font-family: 'Cormorant Garamond', serif; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+  .dark #mobile-menu a { border-bottom-color: #333; }
 </style>
 </head>
 <body class="antialiased selection:bg-[var(--accent)] selection:text-white">
@@ -47,27 +63,20 @@
   </nav>
 
   <div class="flex items-center gap-4">
-    <!-- Bouton Traduction -->
     <button onclick="toggleLanguage()" id="lang-btn" class="text-xs font-bold uppercase tracking-widest border border-gray-300 dark:border-gray-600 px-3 py-1 rounded-full">FR</button>
-    
-    <!-- Bouton Mode Nuit -->
     <button onclick="toggleDarkMode()" class="text-xl">🌙</button>
-
-    <!-- Bouton Menu Mobile (3 traits) -->
     <button onclick="toggleMenu()" class="lg:hidden text-2xl">☰</button>
-
-    <!-- Bouton WhatsApp Desktop -->
     <a href="https://wa.me/237694896116" target="_blank" class="hidden lg:block text-[10px] font-bold tracking-[0.2em] border border-gray-900 dark:border-white px-6 py-3 rounded-full hover:bg-[var(--accent)] hover:text-white transition-all">WhatsApp</a>
   </div>
 </header>
 
 <!-- Menu Mobile -->
-<div id="mobile-menu" class="fixed inset-0 bg-white dark:bg-gray-900 z-40 pt-24 px-6 flex flex-col gap-6 text-2xl serif">
-  <a href="#accueil" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Accueil</a>
-  <a href="#apropos" onclick="toggleMenu()" class="hover:text-[var(--accent)]">À Propos</a>
-  <a href="#catalogue" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Nos Services</a>
-  <a href="#social" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Suivez-nous</a>
-  <a href="#contact" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Contactez-nous</a>
+<div id="mobile-menu">
+  <a href="#accueil" onclick="toggleMenu()" data-fr="Accueil" data-en="Home">Accueil</a>
+  <a href="#apropos" onclick="toggleMenu()" data-fr="À Propos" data-en="About">À Propos</a>
+  <a href="#catalogue" onclick="toggleMenu()" data-fr="Nos Services" data-en="Services">Nos Services</a>
+  <a href="#social" onclick="toggleMenu()" data-fr="Suivez-nous" data-en="Follow us">Suivez-nous</a>
+  <a href="#contact" onclick="toggleMenu()" data-fr="Contactez-nous" data-en="Contact">Contactez-nous</a>
 </div>
 
 <main id="accueil" class="max-w-[1400px] mx-auto px-6 md:px-12 pt-16 pb-24">
@@ -79,8 +88,8 @@
         <span class="w-8 h-[2px] bg-[var(--accent)]"></span>
         <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500">DOUALA</span>
       </div>
-      <h1 class="serif text-5xl md:text-7xl leading-[1.05] mb-6">kolo ia - Secteur promos - Douala, Cameroun</h1>
-      <p class="text-[15px] text-gray-500 dark:text-gray-400 mb-10 max-w-md">kolo ia : promos à Douala, Cameroun</p>
+      <h1 class="serif text-5xl md:text-7xl leading-[1.05] mb-6">KOLA ACADEMY</h1>
+      <p class="text-[15px] text-gray-500 dark:text-gray-400 mb-10 max-w-md">Centre de formation à Douala, Cameroun</p>
       
       <div class="flex flex-wrap gap-4">
         <a href="https://wa.me/237694896116" target="_blank" class="bg-[var(--accent)] text-white px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors">Discuter sur WhatsApp</a>
@@ -95,7 +104,7 @@
   <!-- 2. À PROPOS -->
   <div id="apropos" class="mt-32 max-w-4xl mx-auto text-center" data-aos="fade-up">
     <h2 class="serif text-4xl md:text-5xl mb-8">À Propos</h2>
-    <p class="text-lg md:text-2xl serif italic text-gray-600 dark:text-gray-300">"kolo ia est une entreprise située à Douala, au Cameroun. Secteur : promos."</p>
+    <p class="text-lg md:text-2xl serif italic text-gray-600 dark:text-gray-300">"KOLA ACADEMY est située à Douala, Cameroun. Téléphone: +237 6 51 32 87 44. Catégorie: Centre de formation."</p>
   </div>
 
   <!-- 3. CATALOGUE / SERVICES -->
@@ -103,13 +112,13 @@
     <h2 class="serif text-4xl md:text-5xl mb-12 border-b border-black/10 dark:border-white/10 pb-6">Nos Services</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="group bg-white dark:bg-gray-800 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">01</div>
-            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">kolo ia</div>
+            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">Adresse: Douala, Cameroun</div>
           </div><div class="group bg-white dark:bg-gray-800 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">02</div>
-            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">Douala, Cameroun</div>
+            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">Téléphone: +237 6 51 32 87 44</div>
           </div><div class="group bg-white dark:bg-gray-800 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">03</div>
-            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">Secteur : promos</div>
+            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">Catégorie: Centre de formation</div>
           </div></div>
   </div>
 
@@ -126,6 +135,10 @@
       <a href="#" target="_blank" class="social-btn flex items-center gap-3 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         Instagram
+      </a>
+      <a href="#" target="_blank" class="social-btn flex items-center gap-3 bg-[#1877F2] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
       </a>
     </div>
   </div>
@@ -169,7 +182,7 @@
 
 <!-- SCRIPT DYNAMIQUE + DARK MODE + MENU + TRADUCTION -->
 <script>
-  // 1. Mode Sombre / Nuit
+  // 1. Mode Sombre
   function toggleDarkMode() {
     document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
@@ -178,12 +191,12 @@
     document.documentElement.classList.add('dark');
   }
 
-  // 2. Menu Mobile (3 traits)
+  // 2. Menu Mobile
   function toggleMenu() {
     document.getElementById('mobile-menu').classList.toggle('open');
   }
 
-  // 3. Traduction FR / EN
+  // 3. Traduction
   let currentLang = 'fr';
   function toggleLanguage() {
     currentLang = currentLang === 'fr' ? 'en' : 'fr';
@@ -194,7 +207,7 @@
     });
   }
 
-  // 4. Script Supabase Dynamique
+  // 4. Supabase
   const SUPABASE_URL = 'https://kgtuliehromvoysjgicg.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_vuvOXIyfgnbm3Fd8CRfsYQ_HW7JAjOe';
 
