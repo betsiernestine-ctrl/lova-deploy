@@ -1,40 +1,74 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>kolo ia - DOUALA</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class' }
+</script>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root { --accent: #166534; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111; }
+  body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111; transition: background-color 0.3s, color 0.3s; }
+  .dark body { background-color: #111; color: #FAFAFA; }
   .serif { font-family: 'Cormorant Garamond', serif; }
   .glass { background: rgba(250, 250, 250, 0.85); backdrop-filter: blur(20px); }
+  .dark .glass { background: rgba(17, 17, 17, 0.85); }
   [id] { scroll-margin-top: 100px; }
   .masonry { column-count: 1; column-gap: 1rem; }
   @media (min-width: 768px) { .masonry { column-count: 2; } }
   @media (min-width: 1024px) { .masonry { column-count: 3; } }
   .social-btn { transition: all 0.3s ease; }
   .social-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+  /* Menu Mobile */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: block; }
 </style>
 </head>
 <body class="antialiased selection:bg-[var(--accent)] selection:text-white">
 
-<!-- HEADER AVEC LES 5 RUBRIQUES -->
-<header class="glass border-b border-black/5 px-6 md:px-12 py-5 flex justify-between items-center sticky top-0 z-50">
-  <div class="serif text-2xl tracking-[0.05em] font-medium uppercase">kolo ia</div>
-  <nav class="hidden lg:flex gap-6 text-[10px] font-semibold tracking-[0.2em] text-gray-500 uppercase">
-    <a href="#accueil" class="hover:text-[var(--accent)]">Accueil</a>
-    <a href="#apropos" class="hover:text-[var(--accent)]">À Propos</a>
-    <a href="#catalogue" class="hover:text-[var(--accent)]">Nos Services</a>
-    <a href="#social" class="hover:text-[var(--accent)]">Suivez-nous</a>
-    <a href="#contact" class="hover:text-[var(--accent)]">Contactez-nous</a>
+<!-- HEADER -->
+<header class="glass border-b border-black/5 dark:border-white/10 px-6 md:px-12 py-5 flex justify-between items-center sticky top-0 z-50">
+  <div class="flex items-center gap-3">
+    
+    <div class="serif text-2xl tracking-[0.05em] font-medium uppercase">kolo ia</div>
+  </div>
+  
+  <!-- Navigation Desktop -->
+  <nav class="hidden lg:flex gap-6 text-[10px] font-semibold tracking-[0.2em] text-gray-500 dark:text-gray-400 uppercase">
+    <a href="#accueil" class="hover:text-[var(--accent)]" data-fr="Accueil" data-en="Home">Accueil</a>
+    <a href="#apropos" class="hover:text-[var(--accent)]" data-fr="À Propos" data-en="About">À Propos</a>
+    <a href="#catalogue" class="hover:text-[var(--accent)]" data-fr="Nos Services" data-en="Services">Nos Services</a>
+    <a href="#social" class="hover:text-[var(--accent)]" data-fr="Suivez-nous" data-en="Follow us">Suivez-nous</a>
+    <a href="#contact" class="hover:text-[var(--accent)]" data-fr="Contactez-nous" data-en="Contact">Contactez-nous</a>
   </nav>
-  <a href="https://wa.me/237694896116" target="_blank" class="text-[10px] font-bold tracking-[0.2em] border border-gray-900 px-6 py-3 rounded-full hover:bg-[var(--accent)] hover:text-white transition-all">WhatsApp</a>
+
+  <div class="flex items-center gap-4">
+    <!-- Bouton Traduction -->
+    <button onclick="toggleLanguage()" id="lang-btn" class="text-xs font-bold uppercase tracking-widest border border-gray-300 dark:border-gray-600 px-3 py-1 rounded-full">FR</button>
+    
+    <!-- Bouton Mode Nuit -->
+    <button onclick="toggleDarkMode()" class="text-xl">🌙</button>
+
+    <!-- Bouton Menu Mobile (3 traits) -->
+    <button onclick="toggleMenu()" class="lg:hidden text-2xl">☰</button>
+
+    <!-- Bouton WhatsApp Desktop -->
+    <a href="https://wa.me/237694896116" target="_blank" class="hidden lg:block text-[10px] font-bold tracking-[0.2em] border border-gray-900 dark:border-white px-6 py-3 rounded-full hover:bg-[var(--accent)] hover:text-white transition-all">WhatsApp</a>
+  </div>
 </header>
+
+<!-- Menu Mobile -->
+<div id="mobile-menu" class="fixed inset-0 bg-white dark:bg-gray-900 z-40 pt-24 px-6 flex flex-col gap-6 text-2xl serif">
+  <a href="#accueil" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Accueil</a>
+  <a href="#apropos" onclick="toggleMenu()" class="hover:text-[var(--accent)]">À Propos</a>
+  <a href="#catalogue" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Nos Services</a>
+  <a href="#social" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Suivez-nous</a>
+  <a href="#contact" onclick="toggleMenu()" class="hover:text-[var(--accent)]">Contactez-nous</a>
+</div>
 
 <main id="accueil" class="max-w-[1400px] mx-auto px-6 md:px-12 pt-16 pb-24">
   
@@ -45,44 +79,38 @@
         <span class="w-8 h-[2px] bg-[var(--accent)]"></span>
         <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500">DOUALA</span>
       </div>
-      <h1 class="serif text-5xl md:text-7xl leading-[1.05] mb-6">kolo ia - Vos Promotions à Douala</h1>
-      <p class="text-[15px] text-gray-500 mb-10 max-w-md">Découvrez les meilleures offres et promotions à Douala</p>
+      <h1 class="serif text-5xl md:text-7xl leading-[1.05] mb-6">kolo ia – Votre partenaire promotions à Douala</h1>
+      <p class="text-[15px] text-gray-500 dark:text-gray-400 mb-10 max-w-md">Des promotions impactantes, localement implantées</p>
       
       <div class="flex flex-wrap gap-4">
         <a href="https://wa.me/237694896116" target="_blank" class="bg-[var(--accent)] text-white px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors">Discuter sur WhatsApp</a>
-        <a href="#contact" class="border border-gray-300 px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:border-black transition-colors">Nous contacter</a>
+        <a href="#contact" class="border border-gray-300 dark:border-gray-600 px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:border-black transition-colors">Nous contacter</a>
       </div>
     </div>
     <div class="lg:col-span-7" data-aos="fade-left">
-      <div class="w-full aspect-[4/3] bg-gray-200 rounded-sm flex items-center justify-center text-gray-400">Photo du client</div>
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop" alt="kolo ia" class="w-full aspect-[4/3] object-cover rounded-sm shadow-xl">
     </div>
   </div>
 
   <!-- 2. À PROPOS -->
   <div id="apropos" class="mt-32 max-w-4xl mx-auto text-center" data-aos="fade-up">
     <h2 class="serif text-4xl md:text-5xl mb-8">À Propos</h2>
-    <p class="text-lg md:text-2xl serif italic text-gray-600">"kolo ia est votre partenaire pour les promotions et bonnes affaires à Douala, au Cameroun. Nous vous proposons une sélection d'offres avantageuses pour vos achats quotidiens."</p>
+    <p class="text-lg md:text-2xl serif italic text-gray-600 dark:text-gray-300">"kolo ia est une entreprise spécialisée dans le secteur des promotions, située à Douala, Cameroun."</p>
   </div>
 
   <!-- 3. CATALOGUE / SERVICES -->
   <div id="catalogue" class="mt-32">
-    <h2 class="serif text-4xl md:text-5xl mb-12 border-b border-black/10 pb-6">Nos Services</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="group bg-white p-8 border border-black/5 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
+    <h2 class="serif text-4xl md:text-5xl mb-12 border-b border-black/10 dark:border-white/10 pb-6">Nos Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="group bg-white dark:bg-gray-800 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">01</div>
-            <div class="serif text-2xl text-gray-900 mb-3">Promotions exclusives</div>
-          </div><div class="group bg-white p-8 border border-black/5 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
-            <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">02</div>
-            <div class="serif text-2xl text-gray-900 mb-3">Offres spéciales Douala</div>
-          </div><div class="group bg-white p-8 border border-black/5 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
-            <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">03</div>
-            <div class="serif text-2xl text-gray-900 mb-3">Bons plans locaux</div>
+            <div class="serif text-2xl text-gray-900 dark:text-white mb-3">Promotions</div>
           </div></div>
   </div>
 
-  <!-- 4. SUIVEZ-NOUS (RÉSEAUX SOCIAUX) -->
-  <div id="social" class="mt-32 bg-white p-10 md:p-16 rounded-sm border border-black/5 text-center" data-aos="fade-up">
+  <!-- 4. SUIVEZ-NOUS -->
+  <div id="social" class="mt-32 bg-white dark:bg-gray-800 p-10 md:p-16 rounded-sm border border-black/5 dark:border-white/10 text-center" data-aos="fade-up">
     <h2 class="serif text-4xl md:text-5xl mb-6">Suivez-nous</h2>
-    <p class="text-gray-500 mb-12 max-w-2xl mx-auto">Restez connecté avec kolo ia sur les réseaux sociaux pour ne rien manquer de nos actualités et événements.</p>
+    <p class="text-gray-500 dark:text-gray-400 mb-12 max-w-2xl mx-auto">Restez connecté avec kolo ia sur les réseaux sociaux.</p>
     
     <div class="flex flex-wrap justify-center gap-6">
       <a href="#" target="_blank" class="social-btn flex items-center gap-3 bg-black text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm">
@@ -103,32 +131,58 @@
   
 
   <!-- 5. CONTACT -->
-  <div id="contact" class="mt-32 bg-[#111] text-white p-10 md:p-20 relative overflow-hidden rounded-sm" data-aos="fade-up">
+  <div id="contact" class="mt-32 bg-[#111] dark:bg-white text-white dark:text-[#111] p-10 md:p-20 relative overflow-hidden rounded-sm" data-aos="fade-up">
     <div class="absolute -top-40 -right-40 w-96 h-96 bg-[var(--accent)] rounded-full blur-[150px] opacity-20"></div>
     <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
       <div>
         <h2 class="serif text-4xl md:text-6xl mb-6">Contactez-nous</h2>
-        <p class="text-gray-400 mb-8">Prêt à collaborer avec kolo ia ? Contactez-nous dès aujourd'hui.</p>
+        <p class="text-gray-400 dark:text-gray-600 mb-8">Prêt à collaborer avec kolo ia ? Contactez-nous dès aujourd'hui.</p>
         <div class="flex flex-col sm:flex-row gap-4 mt-8">
-          <a href="https://wa.me/237694896116" target="_blank" class="bg-[var(--accent)] text-[#111] px-8 py-4 text-[10px] font-bold uppercase hover:bg-white transition-colors text-center">WhatsApp</a>
-          <a href="mailto:betsiernestine@gmail.com" class="border border-white/20 px-8 py-4 text-[10px] font-bold uppercase hover:bg-white hover:text-[#111] transition-colors text-center">Email</a>
+          <a href="https://wa.me/237694896116" target="_blank" class="bg-[var(--accent)] text-white px-8 py-4 text-[10px] font-bold uppercase hover:bg-white hover:text-[#111] transition-colors text-center">WhatsApp</a>
+          <a href="mailto:betsiernestine@gmail.com" class="border border-white/20 dark:border-black/20 px-8 py-4 text-[10px] font-bold uppercase hover:bg-white hover:text-[#111] dark:hover:bg-black dark:hover:text-white transition-colors text-center">Email</a>
         </div>
       </div>
-      <div class="bg-white/5 border border-white/10 p-8 backdrop-blur-md">
+      <div class="bg-white/5 dark:bg-black/5 border border-white/10 dark:border-black/10 p-8 backdrop-blur-md">
         <h3 class="serif text-2xl mb-3">Cette maquette vous plaît ?</h3>
-        <p class="text-[13px] text-gray-400 mb-6">Validez-la pour lancer la production.</p>
-        <a href="https://tally.so/r/RWKA9K" target="_blank" class="block w-full bg-white text-[#111] py-4 text-center text-[10px] font-bold uppercase hover:bg-[var(--accent)] transition-colors">Je valide &rarr;</a>
+        <p class="text-[13px] text-gray-400 dark:text-gray-600 mb-6">Validez-la pour lancer la production.</p>
+        <a href="https://tally.so/r/RWKA9K" target="_blank" class="block w-full bg-white dark:bg-black text-[#111] dark:text-white py-4 text-center text-[10px] font-bold uppercase hover:bg-[var(--accent)] transition-colors">Je valide &rarr;</a>
       </div>
     </div>
   </div>
 </main>
 
-<footer class="bg-[#111] py-10 text-center text-[10px] tracking-[0.2em] text-gray-500 uppercase pb-24 md:pb-10">
+<footer class="bg-[#111] dark:bg-white py-10 text-center text-[10px] tracking-[0.2em] text-gray-500 uppercase pb-24 md:pb-10">
   <p>©️ 2026 kolo ia - DOUALA.</p>
 </footer>
 
-<!-- SCRIPT DYNAMIQUE (SUPABASE) -->
+<!-- SCRIPT DYNAMIQUE + DARK MODE + MENU + TRADUCTION -->
 <script>
+  // 1. Mode Sombre / Nuit
+  function toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  }
+  if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+
+  // 2. Menu Mobile (3 traits)
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // 3. Traduction FR / EN
+  let currentLang = 'fr';
+  function toggleLanguage() {
+    currentLang = currentLang === 'fr' ? 'en' : 'fr';
+    document.getElementById('lang-btn').innerText = currentLang.toUpperCase();
+    
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.innerText = el.getAttribute('data-' + currentLang);
+    });
+  }
+
+  // 4. Script Supabase Dynamique
   const SUPABASE_URL = 'https://kgtuliehromvoysjgicg.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_vuvOXIyfgnbm3Fd8CRfsYQ_HW7JAjOe';
 
@@ -141,7 +195,6 @@
         }
       });
       const data = await response.json();
-      
       if (data.length > 0) {
         const site = data[0];
         document.title = `${site.nom_entreprise} - ${site.ville}`;
