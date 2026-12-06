@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root { --accent: #166534; }
-  body { font-family: 'Inter', sans-serif; background-color: #166534; color: #FAFAFA; transition: background-color 0.3s, color 0.3s; }
+  body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111; transition: background-color 0.3s, color 0.3s; }
   .dark body { background-color: #111; color: #FAFAFA; }
   .serif { font-family: 'Cormorant Garamond', serif; }
   .glass { background: rgba(250, 250, 250, 0.85); backdrop-filter: blur(20px); }
@@ -30,7 +30,7 @@
     flex-direction: column;
     gap: 1.5rem;
     padding: 2rem;
-    background: #166534;
+    background: white;
     position: fixed;
     top: 80px;
     left: 0;
@@ -86,14 +86,14 @@
     <div class="lg:col-span-5" data-aos="fade-right">
       <div class="flex items-center gap-2 mb-6">
         <span class="w-8 h-[2px] bg-[var(--accent)]"></span>
-        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-300">DOUALA</span>
+        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-500">DOUALA</span>
       </div>
       <h1 class="serif text-5xl md:text-7xl leading-[1.05] mb-6">kolo ia</h1>
-      <p class="text-[15px] text-gray-300 mb-10 max-w-md">L'excellence en promos à DOUALA</p>
+      <p class="text-[15px] text-gray-500 mb-10 max-w-md">L'excellence en promos à DOUALA</p>
       
       <div class="flex flex-wrap gap-4">
         <a href="https://wa.me/237694896116" target="_blank" class="bg-[var(--accent)] text-white px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors" data-fr="Discuter sur WhatsApp" data-en="Chat on WhatsApp">Discuter sur WhatsApp</a>
-        <a href="#contact" class="border border-gray-600 px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:border-black transition-colors" data-fr="Nous contacter" data-en="Contact us">Nous contacter</a>
+        <a href="#contact" class="border border-gray-300 px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:border-black transition-colors" data-fr="Nous contacter" data-en="Contact us">Nous contacter</a>
       </div>
     </div>
     <div class="lg:col-span-7" data-aos="fade-left">
@@ -104,28 +104,28 @@
   <!-- 2. À PROPOS -->
   <div id="apropos" class="mt-32 max-w-4xl mx-auto text-center" data-aos="fade-up">
     <h2 class="serif text-4xl md:text-5xl mb-8" data-fr="À Propos" data-en="About">À Propos</h2>
-    <p class="text-lg md:text-2xl serif italic text-gray-200">"Découvrez kolo ia, votre partenaire de confiance à DOUALA. Nous mettons notre expertise à votre service pour vous offrir des solutions sur mesure."</p>
+    <p class="text-lg md:text-2xl serif italic text-gray-600">"Découvrez kolo ia, votre partenaire de confiance à DOUALA. Nous mettons notre expertise à votre service pour vous offrir des solutions sur mesure."</p>
   </div>
 
   <!-- 3. CATALOGUE / SERVICES -->
   <div id="catalogue" class="mt-32">
-    <h2 class="serif text-4xl md:text-5xl mb-12 border-b border-white/10 pb-6" data-fr="Nos Services" data-en="Services">Nos Services</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="group bg-white/10 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
+    <h2 class="serif text-4xl md:text-5xl mb-12 border-b border-black/10 pb-6" data-fr="Nos Services" data-en="Services">Nos Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="group bg-white p-8 border border-black/5 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">01</div>
-            <div class="serif text-2xl text-white mb-3">Qualité Premium</div>
-          </div><div class="group bg-white/10 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
+            <div class="serif text-2xl text-gray-900 mb-3">Secteur: Promos</div>
+          </div><div class="group bg-white p-8 border border-black/5 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">02</div>
-            <div class="serif text-2xl text-white mb-3">Sur-Mesure</div>
-          </div><div class="group bg-white/10 p-8 border border-black/5 dark:border-white/10 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
+            <div class="serif text-2xl text-gray-900 mb-3">Ville: Douala</div>
+          </div><div class="group bg-white p-8 border border-black/5 hover:border-[var(--accent)] transition-colors duration-500 rounded-sm shadow-sm">
             <div class="text-[var(--accent)] text-[11px] font-bold tracking-[0.2em] mb-4">03</div>
-            <div class="serif text-2xl text-white mb-3">Satisfaction</div>
+            <div class="serif text-2xl text-gray-900 mb-3">Téléphone: +237 6 88 41 98 58</div>
           </div></div>
   </div>
 
   <!-- 4. SUIVEZ-NOUS -->
-  <div id="social" class="mt-32 bg-white/5 p-10 md:p-16 rounded-sm border border-white/10 text-center" data-aos="fade-up">
+  <div id="social" class="mt-32 bg-white p-10 md:p-16 rounded-sm border border-black/5 text-center" data-aos="fade-up">
     <h2 class="serif text-4xl md:text-5xl mb-6" data-fr="Suivez-nous" data-en="Follow us">Suivez-nous</h2>
-    <p class="text-gray-300 mb-12 max-w-2xl mx-auto" data-fr="Restez connecté avec kolo ia sur les réseaux sociaux." data-en="Stay connected with kolo ia on social media.">Restez connecté avec kolo ia sur les réseaux sociaux.</p>
+    <p class="text-gray-500 mb-12 max-w-2xl mx-auto" data-fr="Restez connecté avec kolo ia sur les réseaux sociaux." data-en="Stay connected with kolo ia on social media.">Restez connecté avec kolo ia sur les réseaux sociaux.</p>
     
     <div class="flex flex-wrap justify-center gap-6">
       <a href="#" target="_blank" class="social-btn flex items-center gap-3 bg-black text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm">
